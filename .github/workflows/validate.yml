@@ -29,12 +29,12 @@ jobs:
           node-version: "20"
 
       - name: Set up Python
-        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.1.0
         with:
           python-version: "3.11"
 
       - name: Install pinned Claude Code validator
-        run: npm install --global @anthropic-ai/claude-code@2.1.228
+        run: npm install --global @anthropic-ai/claude-code@2.1.295
 
       - name: Run repository production gate
         run: sh scripts/validate_repository.sh
