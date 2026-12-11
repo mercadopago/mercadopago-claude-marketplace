@@ -176,7 +176,7 @@ The `authenticate` and `complete_authentication` tools only bootstrap OAuth. The
 
 For plugin users:
 
-- [Claude Code](https://claude.com/claude-code); release validation uses 2.1.228 or newer.
+- [Claude Code](https://claude.com/claude-code) 2.1.295 or newer for credential hook failure handling.
 - Python 3.8+ for the credential scanning hook.
 - macOS or Linux. On Windows, use WSL; native Windows is not yet part of the release gate.
 

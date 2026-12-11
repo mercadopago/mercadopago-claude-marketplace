@@ -109,6 +109,8 @@ Connection is requested only after the developer selects an operation backed by 
 
 Inspects supported Claude write/edit/Bash inputs for hardcoded Mercado Pago credentials. In detected Mercado Pago projects it also blocks direct Read and common Bash attempts to expose `.env`, `.env.*`, `.envrc`, and `*.env` files; examples and templates remain readable. This is defense in depth, not a replacement for secret scanning or credential rotation.
 
+Claude Code 2.1.295 or newer blocks the tool call if the credential hook fails or times out.
+
 ## MCP: Mercado Pago API
 
 Connects to the official Mercado Pago MCP server (`https://mcp.mercadopago.com/mcp`) via HTTP transport. OAuth starts when an MCP-backed operation is selected; `/mp-connect` remains available for manual setup and diagnostics.

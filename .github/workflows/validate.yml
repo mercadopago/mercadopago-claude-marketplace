@@ -34,7 +34,7 @@ jobs:
           python-version: "3.11"
 
       - name: Install pinned Claude Code validator
-        run: npm install --global @anthropic-ai/claude-code@2.1.228
+        run: npm install --global @anthropic-ai/claude-code@2.1.295
 
       - name: Run repository production gate
         run: sh scripts/validate_repository.sh
