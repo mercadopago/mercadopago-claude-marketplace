@@ -21,6 +21,7 @@
             "type": "command",
             "command": "python3",
             "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/validate_mp_credentials.py"],
+            "onFailure": "block",
             "timeout": 10
           }
         ]

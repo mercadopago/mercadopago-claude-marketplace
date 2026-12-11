@@ -16,7 +16,7 @@ Maintainers currently validate the repository on macOS and Linux with:
 
 - Node.js 20 or newer and npm;
 - Python 3.8 or newer;
-- Claude Code 2.1.228 or newer;
+- Claude Code 2.1.295 or newer;
 - Git.
 
 Fork and clone the public repository, then run:

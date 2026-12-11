@@ -17,6 +17,11 @@ All notable changes to this project are documented in this file.
 - Commerce checkout confirmation now queries the Order by id and treats only
   `processed/accredited` as paid.
 
+### Fixed
+
+- Claude Code 2.1.295 or newer blocks tool calls when the Mercado Pago credential
+  hook fails or times out.
+
 ## [4.3.3] - 2026-11-05
 
 ### Fixed

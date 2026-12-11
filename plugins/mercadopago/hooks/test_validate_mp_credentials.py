@@ -18,6 +18,16 @@ def fake_access_token() -> str:
 
 
 class CredentialHookTests(unittest.TestCase):
+    def test_credential_hook_blocks_on_failure(self):
+        config = json.loads(HOOK.with_name("hooks.json").read_text(encoding="utf-8"))
+        failure_policies = [
+            handler.get("onFailure")
+            for entry in config["hooks"]["PreToolUse"]
+            for handler in entry["hooks"]
+            if f"${{CLAUDE_PLUGIN_ROOT}}/hooks/{HOOK.name}" in handler.get("args", [])
+        ]
+        self.assertEqual(failure_policies, ["block"])
+
     def run_hook(self, payload, *, project=True, enabled=True):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
