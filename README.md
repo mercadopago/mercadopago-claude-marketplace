@@ -17,7 +17,7 @@
 
 [![Browse Components](https://img.shields.io/badge/%F0%9F%94%8D_Browse_Components-mercadopago--claude--marketplace.vercel.app-3483fa?style=for-the-badge&logoColor=white)](https://mercadopago-claude-marketplace.vercel.app/)
 
-> **4 skills** · **1 agent** · **4 commands** · **2 hooks** — all browsable in a visual catalog.
+> **4 skills** · **1 agent** · **5 commands** · **2 hooks** — all browsable in a visual catalog.
 >
 > Search, filter, and explore every component with detailed metadata and direct links to source code.
 
@@ -34,7 +34,7 @@ A Claude Code plugin that provides guided integration support for the Mercado Pa
 - **7 countries** supported: Argentina, Brazil, Mexico, Chile, Colombia, Peru, Uruguay
 - **Credential leak prevention** — hook inspects supported Claude tool inputs for hardcoded tokens and blocks secret-file reads in detected Mercado Pago projects
 - **OAuth-based auth** — triggered by MCP-backed operations or manually via `/mp-connect`; no keychain scripts needed
-- **4 slash commands** — `/mp-integrate`, `/mp-review`, `/mp-connect`, `/mp-test-cards`
+- **5 slash commands** — `/mp-integrate`, `/mercadopago:smartapp-public-agentic`, `/mp-review`, `/mp-connect`, `/mp-test-cards`
 
 ## Novedades de v4.3.3
 
@@ -105,10 +105,17 @@ Stable, high-impact integration anchors are bundled for offline scaffolding. Liv
 
 | Command | Purpose |
 |---------|---------|
+| `/mercadopago:smartapp-public-agentic [options]` | Start the guided SmartApps Público integration for Android on Point Smart. |
 | `/mp-connect` | Verify or trigger the Mercado Pago MCP OAuth flow |
 | `/mp-integrate [product] [options]` | Scaffold a new integration via the wizard. Sub-modes: `webhook`, `test-setup` |
 | `/mp-review [scope]` | Review an integration. Scopes: `security`, `webhooks`, `checkout`, `qr`, `subscriptions`, `marketplace`, `quality`, `full` |
 | `/mp-test-cards [country]` | Return bundled test cards without MCP authentication |
+
+For a SmartApps Público MainApp in Mexico, run:
+
+```text
+/mercadopago:smartapp-public-agentic country=MX smartapp-kind=main
+```
 
 ## When MCP connection is required
 

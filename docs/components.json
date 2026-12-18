@@ -25,10 +25,10 @@
     ]
   },
   "stats": {
-    "total": 11,
+    "total": 12,
     "skills": 4,
     "agents": 1,
-    "commands": 4,
+    "commands": 5,
     "hooks": 2
   },
   "components": [
@@ -187,6 +187,24 @@
       ],
       "license": "Apache-2.0",
       "path": "plugins/mercadopago/commands/mp-test-cards.md"
+    },
+    {
+      "name": "/mercadopago:smartapp-public-agentic",
+      "type": "command",
+      "description": "Inicia la integración asesorada de SmartApps Público para Android en terminales Point Smart.",
+      "argument_hint": "[country=...] [smartapp-kind=main|mini] [smartapp-ownership=own|third-party]",
+      "allowed_tools": [
+        "Read",
+        "Write",
+        "Edit",
+        "Bash",
+        "Grep",
+        "Glob",
+        "AskUserQuestion",
+        "WebFetch"
+      ],
+      "license": "Apache-2.0",
+      "path": "plugins/mercadopago/commands/smartapp-public-agentic.md"
     },
     {
       "name": "check-version",

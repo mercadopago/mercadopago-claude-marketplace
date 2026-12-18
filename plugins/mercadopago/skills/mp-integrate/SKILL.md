@@ -12,7 +12,7 @@ metadata:
 
 # mp-integrate
 
-This skill is the single entry point for building a Mercado Pago integration. It collects the minimum context from the developer and assembles a ready-to-paste bundle using curated reference files and, as fallback, the MCP server.
+This skill guides Mercado Pago integrations. It collects the minimum context from the developer and assembles a ready-to-paste bundle using curated reference files and, as fallback, the MCP server.
 
 ## Idioma de la interacción
 
@@ -46,6 +46,11 @@ Use `${CLAUDE_PLUGIN_ROOT}` for every bundled reference and script. Claude Code 
 ---
 
 ## Ruta nativa de SmartApps
+
+`/mercadopago:smartapp-public-agentic` abre el asesor Android de
+SmartApps Público y selecciona `product=smartapps`. Usa el país, el tipo
+de app y la propiedad que ya vengan en los argumentos. Pregunta por las
+decisiones que falten.
 
 En cuanto `product=smartapps` quede resuelto por el mensaje, argumentos o contexto vigente, lee `guides/smartapps.md` y aplica LOCK 13. Esa guía es el flujo completo del asesor Android: contexto y capacidades, fuentes verificadas, bundle visible, autorización de escritura, implementación y comprobaciones por etapa. Tras ese recorrido, entrega el resultado y termina; **no continúes por el wizard web de los pasos 1–5**. No elijas Node por ausencia de manifiesto, no consultes un registro npm/Maven como sustituto del AAR, no crees servidor web ni archivos `.env`, ni solicites credenciales de pagos API para reemplazar al SDK.
 

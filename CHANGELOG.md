@@ -4,6 +4,11 @@ All notable changes to this project are documented in this file.
 
 ## Unreleased
 
+### Added
+
+- `/mercadopago:smartapp-public-agentic` opens the guided SmartApps Público Android
+  integration directly.
+
 ### Changed
 
 - The Commerce Agents plugin now discovers Python 3.11+ agent backends and
