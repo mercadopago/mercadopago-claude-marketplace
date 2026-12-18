@@ -85,6 +85,7 @@ One agent, four skills, one MCP. The plugin is an **orchestrator**: stable, vers
 
 | Command | Description |
 |---------|-------------|
+| `/mercadopago:smartapp-public-agentic [options]` | Start the guided SmartApps Público integration for Android on Point Smart. |
 | `/mp-connect` | Verify or trigger the MCP OAuth flow. |
 | `/mp-integrate` | Scaffold a new integration. Sub-modes: `/mp-integrate webhook`, `/mp-integrate test-setup`. |
 | `/mp-review [scope]` | Audit the integration. Scopes: `security`, `webhooks`, `checkout`, `qr`, `subscriptions`, `marketplace`, `quality`, `full`. |

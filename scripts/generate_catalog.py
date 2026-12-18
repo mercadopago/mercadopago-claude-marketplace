@@ -169,8 +169,10 @@ def collect_commands() -> list:
         text = cmd_file.read_text(encoding="utf-8")
         fm = parse_frontmatter(text)
 
-        # Command name is derived from filename: mp-setup.md -> /mp-setup
         cmd_name = f"/{cmd_file.stem}"
+        qualified_name = f"/{PLUGIN_DIR.name}:{cmd_file.stem}"
+        if f"# {qualified_name}" in text.splitlines():
+            cmd_name = qualified_name
 
         components.append({
             "name": cmd_name,
