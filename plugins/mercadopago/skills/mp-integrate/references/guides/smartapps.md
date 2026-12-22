@@ -46,10 +46,22 @@ la etiqueta de Smart Sandbox, corrige la recomendación y continúa con 7.0.0.
    Conserva Java o Kotlin y Gradle/Groovy o Kotlin DSL del proyecto existente.
    No adaptes un backend o aplicación web como SmartApp. Si se necesita una app
    o módulo Android nuevo, presenta esa ampliación y obtén autorización.
-3. **País y opciones.** Resuelve el país antes de recomendar capacidades. Si ya
-   está confirmado, no vuelvas a preguntarlo. Usa su `siteId` y el idioma
-   documental resuelto (`lang`) en las consultas; mantén la respuesta en el
-   idioma de la conversación.
+3. **País y opciones.** Resuelve `country` antes de recomendar capacidades o
+   consultar documentación por país. Usa la [tabla de países y Site IDs de
+   `mp-integrate`](../../SKILL.md#country-and-site-id-mapping) para aceptar el
+   Site ID de Mercado Libre o su equivalente ISO. Por ejemplo, `country=MLM`
+   y `country=MX` resuelven México y `siteId=MLM`.
+   - Si llega un `country` válido en los argumentos, úsalo directamente.
+     Si falta, reutiliza el país confirmado para el proyecto activo, incluido
+     un código válido de `.mp-integrate-progress.md`.
+   - Ante un argumento inválido o un país sin resolver, enumera los siete
+     Site IDs y sus países en el texto de la pregunta. Si usas
+     `AskUserQuestion`, configura hasta cuatro opciones y permite escribir
+     cualquiera de los sitios mediante la opción automática `Other`.
+     Resuelve la elección antes de consultar documentación por país.
+   - Usa el código ISO para las reglas del wizard por país y el Site ID en el
+     parámetro `siteId` de MCP. Conserva el idioma documental (`lang`) en las
+     consultas y el idioma de la conversación en las respuestas.
 4. **Tipo de app.** Resuelve `main` o `mini`. Main es launcher y declara HOME;
    Mini se distribuye desde el marketplace y no declara HOME.
 5. **Propiedad.** Resuelve `own` o `third-party`. Terceros requiere
