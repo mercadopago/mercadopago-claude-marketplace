@@ -24,6 +24,8 @@ All notable changes to this project are documented in this file.
 
 ### Fixed
 
+- The SmartApps wizard accepts all seven Mercado Libre Site IDs in `country`,
+  such as `MLM` for Mexico. Equivalent ISO codes such as `MX` remain supported.
 - Claude Code 2.1.295 or newer blocks tool calls when the Mercado Pago credential
   hook fails or times out.
 

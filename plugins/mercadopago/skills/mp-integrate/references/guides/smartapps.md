@@ -51,10 +51,18 @@ la etiqueta de Smart Sandbox, corrige la recomendación y continúa con 7.0.0.
    `mp-integrate`](../../SKILL.md#country-and-site-id-mapping) para aceptar el
    Site ID de Mercado Libre o su equivalente ISO. Por ejemplo, `country=MLM`
    y `country=MX` resuelven México y `siteId=MLM`.
-   - Si llega un `country` válido en los argumentos, úsalo directamente.
-     Si falta, reutiliza el país confirmado para el proyecto activo, incluido
-     un código válido de `.mp-integrate-progress.md`.
-   - Ante un argumento inválido o un país sin resolver, enumera los siete
+   - Si Node está disponible, ejecuta el resolvedor local. Pasa los valores
+     de país como argumentos del proceso con escape de shell. Para México, una
+     invocación de ejemplo es
+     `node "${CLAUDE_PLUGIN_ROOT}/scripts/resolve-smartapps-country.mjs" --country=MLM`.
+     Omite `--country` cuando el argumento esté ausente y pasa el país
+     confirmado del proyecto activo en `--saved-country`, si existe. Con
+     `status=resolved`, usa el `country` y el `siteId` devueltos. Si el
+     resolvedor no se puede ejecutar, quita espacios de los extremos,
+     convierte el código a mayúsculas y usa la tabla con la misma precedencia.
+     Solo se reutiliza el país guardado cuando falta el argumento.
+   - Si el resultado es `needs_country`, o si la resolución con la tabla
+     queda pendiente por una entrada inválida o ausente, enumera los siete
      Site IDs y sus países en el texto de la pregunta. Si usas
      `AskUserQuestion`, configura hasta cuatro opciones y permite escribir
      cualquiera de los sitios mediante la opción automática `Other`.
