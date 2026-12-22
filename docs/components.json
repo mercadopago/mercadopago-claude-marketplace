@@ -192,7 +192,7 @@
       "name": "/mercadopago:smartapp-public-agentic",
       "type": "command",
       "description": "Inicia la integración asesorada de SmartApps Público para Android en terminales Point Smart.",
-      "argument_hint": "[country=...] [smartapp-kind=main|mini] [smartapp-ownership=own|third-party]",
+      "argument_hint": "[country=<site-id>] [smartapp-kind=main|mini] [smartapp-ownership=own|third-party]",
       "allowed_tools": [
         "Read",
         "Write",

@@ -46,10 +46,30 @@ la etiqueta de Smart Sandbox, corrige la recomendación y continúa con 7.0.0.
    Conserva Java o Kotlin y Gradle/Groovy o Kotlin DSL del proyecto existente.
    No adaptes un backend o aplicación web como SmartApp. Si se necesita una app
    o módulo Android nuevo, presenta esa ampliación y obtén autorización.
-3. **País y opciones.** Resuelve el país antes de recomendar capacidades. Si ya
-   está confirmado, no vuelvas a preguntarlo. Usa su `siteId` y el idioma
-   documental resuelto (`lang`) en las consultas; mantén la respuesta en el
-   idioma de la conversación.
+3. **País y opciones.** Resuelve `country` antes de recomendar capacidades o
+   consultar documentación por país. Usa la [tabla de países y Site IDs de
+   `mp-integrate`](../../SKILL.md#country-and-site-id-mapping) para aceptar el
+   Site ID de Mercado Libre o su equivalente ISO. Por ejemplo, `country=MLM`
+   y `country=MX` resuelven México y `siteId=MLM`.
+   - Si Node está disponible, ejecuta el resolvedor local. Pasa los valores
+     de país como argumentos del proceso con escape de shell. Para México, una
+     invocación de ejemplo es
+     `node "${CLAUDE_PLUGIN_ROOT}/scripts/resolve-smartapps-country.mjs" --country=MLM`.
+     Omite `--country` cuando el argumento esté ausente y pasa el país
+     confirmado del proyecto activo en `--saved-country`, si existe. Con
+     `status=resolved`, usa el `country` y el `siteId` devueltos. Si el
+     resolvedor no se puede ejecutar, quita espacios de los extremos,
+     convierte el código a mayúsculas y usa la tabla con la misma precedencia.
+     Solo se reutiliza el país guardado cuando falta el argumento.
+   - Si el resultado es `needs_country`, o si la resolución con la tabla
+     queda pendiente por una entrada inválida o ausente, enumera los siete
+     Site IDs y sus países en el texto de la pregunta. Si usas
+     `AskUserQuestion`, configura hasta cuatro opciones y permite escribir
+     cualquiera de los sitios mediante la opción automática `Other`.
+     Resuelve la elección antes de consultar documentación por país.
+   - Usa el código ISO para las reglas del wizard por país y el Site ID en el
+     parámetro `siteId` de MCP. Conserva el idioma documental (`lang`) en las
+     consultas y el idioma de la conversación en las respuestas.
 4. **Tipo de app.** Resuelve `main` o `mini`. Main es launcher y declara HOME;
    Mini se distribuye desde el marketplace y no declara HOME.
 5. **Propiedad.** Resuelve `own` o `third-party`. Terceros requiere

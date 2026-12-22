@@ -1,6 +1,6 @@
 ---
 description: Inicia la integración asesorada de SmartApps Público para Android en terminales Point Smart.
-argument-hint: "[country=...] [smartapp-kind=main|mini] [smartapp-ownership=own|third-party]"
+argument-hint: "[country=<site-id>] [smartapp-kind=main|mini] [smartapp-ownership=own|third-party]"
 license: Apache-2.0
 copyright: "Copyright (c) 2026 Mercado Pago (MercadoLibre S.R.L.)"
 allowed-tools: [Read, Write, Edit, Bash, Grep, Glob, AskUserQuestion, WebFetch]

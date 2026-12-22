@@ -111,10 +111,12 @@ Stable, high-impact integration anchors are bundled for offline scaffolding. Liv
 | `/mp-review [scope]` | Review an integration. Scopes: `security`, `webhooks`, `checkout`, `qr`, `subscriptions`, `marketplace`, `quality`, `full` |
 | `/mp-test-cards [country]` | Return bundled test cards without MCP authentication |
 
-For a SmartApps Público MainApp in Mexico, run:
+Use a [Mercado Libre Site ID](plugins/mercadopago/skills/mp-integrate/SKILL.md#country-and-site-id-mapping)
+as `country` in SmartApps. The equivalent ISO country codes are also supported.
+This example opens the wizard for a MainApp in Mexico.
 
 ```text
-/mercadopago:smartapp-public-agentic country=MX smartapp-kind=main
+/mercadopago:smartapp-public-agentic country=MLM smartapp-kind=main
 ```
 
 ## When MCP connection is required

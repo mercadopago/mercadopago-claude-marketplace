@@ -48,9 +48,10 @@ Use `${CLAUDE_PLUGIN_ROOT}` for every bundled reference and script. Claude Code 
 ## Ruta nativa de SmartApps
 
 `/mercadopago:smartapp-public-agentic` abre el asesor Android de
-SmartApps Público y selecciona `product=smartapps`. Usa el país, el tipo
-de app y la propiedad que ya vengan en los argumentos. Pregunta por las
-decisiones que falten.
+SmartApps Público y selecciona `product=smartapps`. En esta ruta `country`
+acepta los [Site IDs de Mercado Libre y sus equivalentes ISO](#country-and-site-id-mapping).
+Usa el país, el tipo de app y la propiedad que ya vengan en los argumentos.
+Pregunta por las decisiones que falten.
 
 En cuanto `product=smartapps` quede resuelto por el mensaje, argumentos o contexto vigente, lee `guides/smartapps.md` y aplica LOCK 13. Esa guía es el flujo completo del asesor Android: contexto y capacidades, fuentes verificadas, bundle visible, autorización de escritura, implementación y comprobaciones por etapa. Tras ese recorrido, entrega el resultado y termina; **no continúes por el wizard web de los pasos 1–5**. No elijas Node por ausencia de manifiesto, no consultes un registro npm/Maven como sustituto del AAR, no crees servidor web ni archivos `.env`, ni solicites credenciales de pagos API para reemplazar al SDK.
 
@@ -367,7 +368,7 @@ node "${CLAUDE_PLUGIN_ROOT}/scripts/validate-payouts-integration.mjs" . "{AR|BR}
 
 | Flag | Values |
 |------|--------|
-| `country=` | `AR` / `BR` / `MX` / `CL` / `CO` / `PE` / `UY` |
+| `country=` | `AR` / `BR` / `MX` / `CL` / `CO` / `PE` / `UY`. SmartApps también acepta los [Site IDs](#country-and-site-id-mapping). |
 | `product=` | `checkout-pro` / `checkout-api` / `bricks` / `qr` / `point` / `subscriptions` / `marketplace` / `wallet-connect` / `money-out` / `smartapps` |
 | `mode=` | depends on product — see Product Matrix below |
 | `sdk=` | `node` / `python` / `java` / `php` / `ruby` / `dotnet` / `go` (or `none` for raw REST) |
@@ -627,17 +628,17 @@ Resolve documentation in **tiers**. The official `llms.txt` per country is alway
 | 2 | `{plugin_base}/skills/mp-integrate/references/products.md` (bundled) | none | **Always** — product guides, API reference, code snippets, country-specific test cards. |
 | 3 | `mcp__plugin_mercadopago_mcp__search_documentation` | MCP OAuth | **Fallback only** — use when tiers 1–2 don't cover the combination. For SmartApps, query only for current country options or an unresolved documentation need (LOCK 13). |
 
-**Country domain for tier 1:**
+### Country and Site ID mapping
 
-| Country | llms.txt URL |
-|---------|-------------|
-| AR (MLA) | `https://www.mercadopago.com.ar/developers/llms.txt` |
-| BR (MLB) | `https://www.mercadopago.com.br/developers/llms.txt` |
-| MX (MLM) | `https://www.mercadopago.com.mx/developers/llms.txt` |
-| CO (MCO) | `https://www.mercadopago.com.co/developers/llms.txt` |
-| CL (MLC) | `https://www.mercadopago.cl/developers/llms.txt` ← no `.com` |
-| PE (MPE) | `https://www.mercadopago.com.pe/developers/llms.txt` |
-| UY (MLU) | `https://www.mercadopago.com.uy/developers/llms.txt` |
+| Country | ISO | Site ID | Tier 1 `llms.txt` URL |
+|---------|-----|---------|----------------------|
+| Argentina | `AR` | `MLA` | `https://www.mercadopago.com.ar/developers/llms.txt` |
+| Brasil | `BR` | `MLB` | `https://www.mercadopago.com.br/developers/llms.txt` |
+| Chile | `CL` | `MLC` | `https://www.mercadopago.cl/developers/llms.txt` |
+| México | `MX` | `MLM` | `https://www.mercadopago.com.mx/developers/llms.txt` |
+| Uruguay | `UY` | `MLU` | `https://www.mercadopago.com.uy/developers/llms.txt` |
+| Colombia | `CO` | `MCO` | `https://www.mercadopago.com.co/developers/llms.txt` |
+| Perú | `PE` | `MPE` | `https://www.mercadopago.com.pe/developers/llms.txt` |
 
 Country is **always resolved before Step 3**. Never fetch tier 1 without a resolved country.
 
